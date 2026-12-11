@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM public.ecr.aws/docker/library/python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr tesseract-ocr-uzb tesseract-ocr-uzb-cyrl \
     tesseract-ocr-rus tesseract-ocr-eng tesseract-ocr-osd \
