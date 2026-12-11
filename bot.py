@@ -11,7 +11,7 @@ import config
 import database
 from document import cleanup_old, create_docx
 from gemini import correct_text
-from ocr import extract_text, ocr_image, pdf_to_images, MAX_PDF_PAGES
+from ocr import MAX_PDF_PAGES, ocr_image, pdf_to_images
 
 logging.basicConfig(level=logging.INFO)
 
@@ -140,7 +140,11 @@ async def process_file(message: Message, file_id: str, file_name: str, file_type
 
     except Exception:
         logging.exception("Faylni qayta ishlashda xato")
-        await status.edit_text("Xatolik yuz berdi. Birozdan keyin qayta urinib ko'ring.")
+        text = "Xatolik yuz berdi. Birozdan keyin qayta urinib ko'ring."
+        try:
+            await status.edit_text(text)
+        except Exception:  # status xabari allaqachon o'chirilgan bo'lishi mumkin
+            await message.answer(text)
 
 
 @dp.message(F.photo)
