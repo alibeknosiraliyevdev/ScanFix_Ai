@@ -1,3 +1,5 @@
+import asyncio
+
 from google import genai
 from google.genai import types
 
@@ -77,7 +79,6 @@ async def correct_text(text: str, image_path: str | None = None) -> str:
 
 
 if __name__ == "__main__":
-    import asyncio
     import sys
 
     from ocr import extract_text
