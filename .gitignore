@@ -1,0 +1,6 @@
+.venv/
+venv/
+.env
+data/*.db
+__pycache__/
+*.pycpython -c "import config; print('OK')"
