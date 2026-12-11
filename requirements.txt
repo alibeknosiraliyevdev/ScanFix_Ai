@@ -6,3 +6,4 @@ PyMuPDF
 google-genai
 python-docx
 aiosqlite
+openpyxl
