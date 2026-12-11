@@ -81,7 +81,7 @@ async def process_file(message: Message, file_id: str, file_name: str, file_type
         total = 1
 
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, file_name)
+            path = os.path.join(tmp, os.path.basename(file_name) or "file")
             await bot.download(file_id, destination=path)
 
             if file_type == "pdf":
@@ -100,6 +100,9 @@ async def process_file(message: Message, file_id: str, file_name: str, file_type
 
                 try:
                     fixed = await correct_text(raw, page)
+                    if not fixed.strip():
+                        fixed = raw
+                        failed += 1
                 except Exception:
                     logging.exception("Gemini xatosi (sahifa %s)", i)
                     fixed = raw  # xato bo'lsa, asl matn qoladi

@@ -1,5 +1,6 @@
 import os
 import time
+import uuid
 from datetime import datetime
 
 from docx import Document
@@ -23,12 +24,12 @@ def create_docx(raw: str, fixed: str, out_dir: str = "data/docx") -> str:
     style.font.name = "Times New Roman"
     style.font.size = Pt(14)
 
-    doc.add_heading("KitobAI natijasi", level=0)
+    doc.add_heading("ScanFix Ai natijasi", level=0)
     _add_text(doc, "Tuzatilgan matn", fixed)
     doc.add_page_break()
     _add_text(doc, "Asl matn (OCR)", raw)
 
-    name = f"kitobai_{datetime.now():%Y%m%d_%H%M%S}.docx"
+    name = f"scanfix_{datetime.now():%Y%m%d_%H%M%S}_{uuid.uuid4().hex[:6]}.docx"
     path = os.path.join(out_dir, name)
     doc.save(path)
     return path
